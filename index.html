@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>발목마사지기 키워드 분석</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f0f4f8; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; }
+.container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+section { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+section.full-width { max-width: none; margin-left: 0; margin-right: 0; }
+h1 { font-size: 28px; font-weight: 800; color: #0f172a; }
+h2 { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #0f172a; }
+h3 { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: #0f172a; }
+.meta { color: #64748b; font-size: 13px; margin-top: 4px; }
+.cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+.card .label { font-size: 12px; color: #64748b; margin-bottom: 6px; }
+.card .value { font-size: 22px; font-weight: 800; color: #0f172a; }
+.card .sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-green { background: #d1fae5; color: #065f46; }
+.badge-yellow { background: #fef3c7; color: #92400e; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-blue { background: #e0f2fe; color: #0369a1; }
+.badge-gray { background: #f1f5f9; color: #475569; }
+.insight { background: #f0f9ff; border-left: 3px solid #0284c7; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 12px; color: #0f172a; font-size: 13px; line-height: 1.6; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { background: #0f172a; color: #fff; padding: 10px 8px; text-align: left; white-space: nowrap; }
+tbody td { padding: 9px 8px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; vertical-align: middle; }
+tbody tr:hover { background: #f8fafc; }
+.td-title { white-space: normal !important; min-width: 280px; }
+.product-link { color: #0f172a; text-decoration: none; }
+.product-link:hover { color: #0284c7; text-decoration: underline; }
+.score-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.score-table th, .score-table td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; }
+.score-table th { background: #f8fafc; font-weight: 600; text-align: left; }
+.total-row td { font-weight: 700; font-size: 15px; background: #f0f9ff; }
+.chart-wrap { position: relative; width: 100%; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sortable { cursor: pointer; user-select: none; }
+.sortable::after { content: '⇅'; margin-left: 4px; opacity: .5; }
+.sortable.asc::after { content: '▲'; opacity: 1; }
+.sortable.desc::after { content: '▼'; opacity: 1; }
+@media(max-width:600px) { .cards { grid-template-columns: repeat(2,1fr); } .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- 1. 헤더 -->
+<section>
+  <h1>🦶 발목마사지기</h1>
+  <p class="meta">분석일: 2026-03-18 &nbsp;|&nbsp; 데이터 기준일: 2026-03-17</p>
+</section>
+
+<!-- 2. 핵심 지표 카드 -->
+<div class="cards">
+  <div class="card">
+    <div class="label">상품수</div>
+    <div class="value">1만<span style="font-size:14px;font-weight:500;color:#64748b;">5,290개</span></div>
+    <div class="sub">네이버쇼핑 등록 상품</div>
+  </div>
+  <div class="card">
+    <div class="label">월 검색수</div>
+    <div class="value">1,650<span style="font-size:14px;font-weight:500;color:#64748b;">회</span></div>
+    <div class="sub">PC 260 / 모바일 1,390</div>
+  </div>
+  <div class="card">
+    <div class="label">경쟁강도</div>
+    <div class="value">9.27</div>
+    <div class="sub"><span class="badge badge-yellow">보통</span> (C등급)</div>
+  </div>
+  <div class="card">
+    <div class="label">Top10 매출 (6개월)</div>
+    <div class="value" style="font-size:18px;">111만원</div>
+    <div class="sub">판매량 26개 / 평균가 136,410원</div>
+  </div>
+</div>
+
+<!-- 3. 트렌드 분석 -->
+<section>
+  <h2>📈 트렌드 분석</h2>
+  <div class="chart-wrap" style="height:260px;">
+    <canvas id="trendChart"></canvas>
+  </div>
+  <div class="insight">
+    <strong>트렌드: 성장 (+30.3%)</strong><br>
+    최근 3개월 평균 1403회 vs 전년 동기 1077회 — 전년 대비 30.3% 증가하여 <strong>성장</strong> 추세입니다.
+  </div>
+</section>
+
+<!-- 3-1. 연관 키워드 비교 -->
+<section>
+  <h2>🔗 연관 키워드 비교</h2>
+  <table>
+    <thead><tr><th>키워드</th><th>월 검색수</th><th>상품수</th><th>경쟁강도</th><th>Top10 월평균 매출</th></tr></thead>
+    <tbody><tr style="background:#eff6ff;"><td style="font-weight:700;color:#0284c7;">발목마사지기</td><td>1,650</td><td>15,290</td><td><span class="badge badge-yellow">보통</span></td><td>18만원</td></tr><tr><td>발목 마사지기</td><td>1,650</td><td>15,298</td><td><span class="badge badge-yellow">보통</span></td><td>18만원</td></tr><tr><td>발목 마사지 기구</td><td>20</td><td>3,475</td><td><span class="badge badge-red">아주나쁨</span></td><td>-</td></tr><tr><td>발목 마사지기 온열</td><td>40</td><td>5,433</td><td><span class="badge badge-red">아주나쁨</span></td><td>-</td></tr><tr><td>발목 마사지기 추천</td><td>80</td><td>15,307</td><td><span class="badge badge-red">아주나쁨</span></td><td>-</td></tr><tr><td>발목 마사지기 저주파</td><td>30</td><td>1,390</td><td><span class="badge badge-red">나쁨</span></td><td>-</td></tr></tbody>
+  </table>
+</section>
+
+<!-- 3-2. 시즌성 분석 -->
+<section>
+  <h2>📅 시즌성 분석</h2>
+  <div class="chart-wrap" style="height:220px;">
+    <canvas id="seasonChart"></canvas>
+  </div>
+  <div class="insight">
+    <strong>성수기:</strong> 9월<br>
+    <strong>비수기:</strong> 3월
+  </div>
+</section>
+
+<!-- 4. 시장 현황 -->
+<section>
+  <h2>💰 시장 현황</h2>
+  <table>
+    <thead><tr><th>구분</th><th>6개월 매출</th><th>6개월 판매량</th><th>평균가격</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Top 10</strong></td><td>111만원</td><td>26개</td><td>136,410원</td></tr>
+      <tr><td><strong>Top 40</strong></td><td>2.1억원</td><td>1,269개</td><td>86,878원</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5. 타겟 고객 분석 -->
+<section>
+  <h2>🎯 타겟 고객 분석</h2>
+  <div class="two-col">
+    <div>
+      <h3>기기별 클릭 비율</h3>
+      <div class="chart-wrap" style="height:160px;"><canvas id="deviceChart"></canvas></div>
+    </div>
+    <div>
+      <h3>성별 클릭 비율</h3>
+      <div class="chart-wrap" style="height:160px;"><canvas id="genderChart"></canvas></div>
+    </div>
+  </div>
+  <div style="margin-top:20px;">
+    <h3>연령별 클릭 비율</h3>
+    <div class="chart-wrap" style="height:220px;"><canvas id="ageChart"></canvas></div>
+  </div>
+  <div style="margin-top:20px;">
+    <h3>요일별 클릭 비율</h3>
+    <div class="chart-wrap" style="height:180px;"><canvas id="dayChart"></canvas></div>
+  </div>
+  <div class="insight" style="margin-top:12px;">
+    <strong>핵심 타겟:</strong> 40대 여성, 모바일 중심 — 40대(38.7%)가 가장 높은 비중을 차지하며, 여성(53%) 비율이 약간 높습니다. 모바일(79%) 채널이 주요 진입 경로입니다.
+  </div>
+</section>
+
+<!-- 6. 종합 평가 -->
+<section>
+  <h2>⭐ 종합 평가</h2>
+  <table class="score-table">
+    <thead><tr><th>평가 항목</th><th>점수</th><th>등급</th><th>기준</th></tr></thead>
+    <tbody>
+      <tr><td>시장규모</td><td>0/2</td><td><span class="badge badge-red">소형</span></td><td>월 검색수 1,650회</td></tr>
+      <tr><td>경쟁강도</td><td>1/2</td><td><span class="badge badge-yellow">보통</span></td><td>경쟁강도 9.27 (C등급)</td></tr>
+      <tr><td>트렌드</td><td>1/2</td><td><span class="badge badge-blue">성장</span></td><td>전년비 +30.3%</td></tr>
+      <tr><td>수익성</td><td>0/2</td><td><span class="badge badge-red">낮음</span></td><td>Top10 월평균 18만원</td></tr>
+      <tr class="total-row"><td>총점</td><td colspan="2">2/8 &nbsp; <span class="badge badge-red">☆☆☆ 비추천</span></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="insight" style="margin-top:16px;">
+    월 검색수 1,650회로 소형 시장이며, 경쟁강도 보통(C등급)에 전년 대비 +30.3% 성장 추세이나, Top10 월평균 매출이 18만원으로 수익성이 낮아 <strong>☆☆☆ 비추천</strong>합니다.
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<!-- 7. 상품 목록 (full width) -->
+<div style="background:#fff;margin-top:0;padding:24px 16px;box-shadow:0 1px 4px rgba(0,0,0,0.07);">
+  <div style="max-width:1400px;margin:0 auto;">
+    <h2 style="font-size:18px;font-weight:700;margin-bottom:16px;">📦 상품 목록 Top 40</h2>
+    <div style="overflow-x:auto;width:100%;">
+      <table id="productTable">
+        <thead>
+          <tr>
+            <th class="sortable" data-col="0" data-type="num">순위</th>
+            <th>이미지</th>
+            <th>상품명</th>
+            <th>카테고리</th>
+            <th>판매처</th>
+            <th>셀러등급</th>
+            <th class="sortable" data-col="6" data-type="price">판매가</th>
+            <th>배송비</th>
+            <th class="sortable" data-col="8" data-type="num">찜</th>
+            <th class="sortable" data-col="9" data-type="review">리뷰</th>
+            <th class="sortable" data-col="10" data-type="score">평점</th>
+            <th class="sortable" data-col="11" data-type="date">등록일</th>
+            <th>판매처 수</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td style="color:#0284c7;font-weight:700;">1</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_8470206/84702066381.1.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/7157566059" target="_blank" class="product-link">발락 발목마사지기 발목 관절 통증 마사지 안마기</a></td>
+      <td>안마기</td>
+      <td>TXG생활건강</td>
+      <td><span class="badge badge-green">빅파워</span></td>
+      <td>79,700원</td>
+      <td>0원</td>
+      <td>160</td>
+      <td>168건</td>
+      <td>4.71점</td>
+      <td>2022.09</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td style="color:#0284c7;font-weight:700;">2</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_8259237/82592371775.9.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/5047850691" target="_blank" class="product-link">타이거 온열 손목 발목 안마기 마사지기 HSM-301</a></td>
+      <td>안마기</td>
+      <td>메디니스</td>
+      <td><span class="badge badge-yellow">파워</span></td>
+      <td>59,900원</td>
+      <td>0원</td>
+      <td>14</td>
+      <td>1387건</td>
+      <td>4.74점</td>
+      <td>2020.08</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td style="color:#0284c7;font-weight:700;">3</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5842552/58425528914.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://link.coupang.com/re/PCSNAVERPCSDP?pageKey=0665983412" target="_blank" class="product-link">오아 힐스케어 무선 손목 발목 온열 공기압 손안마기</a></td>
+      <td>안마기</td>
+      <td>쿠팡</td>
+      <td><span class="badge badge-blue">플래티넘</span></td>
+      <td>58,000원</td>
+      <td>0원</td>
+      <td>1</td>
+      <td>외부</td>
+      <td>외부</td>
+      <td>2026.01</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>4</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_8757097/87570973676.1.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/10026471240" target="_blank" class="product-link">[브람스] EMS트레이닝 저주파 손목마사지기 발목 안마기 조인트가드 보호대 BM-1100</a></td>
+      <td>안마기</td>
+      <td>브람스안마의자</td>
+      <td><span class="badge badge-green">빅파워</span></td>
+      <td>39,800원</td>
+      <td>0원</td>
+      <td>22</td>
+      <td>59건</td>
+      <td>4.8점</td>
+      <td>2024.04</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>5</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_9026096/90260963791.4.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/12716452867" target="_blank" class="product-link">[국내생산] 힐즈풋 무릎 발목 마사지기 관절 통증 무릎 안마기 EMS 저주파 마사지기</a></td>
+      <td>안마기</td>
+      <td>리빙생활연구소</td>
+      <td><span class="badge badge-gray">새싹</span></td>
+      <td>128,000원</td>
+      <td>0원</td>
+      <td>35</td>
+      <td>12건</td>
+      <td>5점</td>
+      <td>2025.11</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>6</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5689337/56893375018.20250924061135.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">루싯 발목 근막 이완 찜질기</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>79,000원</td>
+      <td>묶음</td>
+      <td>7</td>
+      <td>138건</td>
+      <td>4.83점</td>
+      <td>2025.09</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td>7</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_8560843/85608431711.3.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/8063931388" target="_blank" class="product-link">에어딕 무선 괄사 온열 손마사지기 손목 발목 공기압 손안마기</a></td>
+      <td>안마기</td>
+      <td>비브아</td>
+      <td><span class="badge badge-green">프리미엄</span></td>
+      <td>68,000원</td>
+      <td>0원</td>
+      <td>454</td>
+      <td>380건</td>
+      <td>4.62점</td>
+      <td>2023.02</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>8</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5662998/56629989306.20260228195057.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발목 마사지기 아킬레스건 온열 찜질 맛사지 무선</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>39,720원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2025.09</td>
+      <td>29</td>
+    </tr>
+<tr>
+      <td>9</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5710658/57106583449.20251007152637.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">충전식 휴대용 손 발목 마사지기 진동 온열</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>19,000원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2025.10</td>
+      <td>3</td>
+    </tr>
+<tr>
+      <td>10</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_8686159/86861596442.3.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/9317096119" target="_blank" class="product-link">닥터큐발목펌프 골드 2세대</a></td>
+      <td>안마기</td>
+      <td>닥터큐 발목펌프기</td>
+      <td><span class="badge badge-yellow">파워</span></td>
+      <td>328,000원</td>
+      <td>0원</td>
+      <td>24</td>
+      <td>18건</td>
+      <td>4.61점</td>
+      <td>2023.10</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>11</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_4058533/40585339991.20240228110204.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">비타그램 손목 손마사지기 무선 온열 발목 공기압 안마기</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>37,700원</td>
+      <td>묶음</td>
+      <td>5</td>
+      <td>57건</td>
+      <td>4.75점</td>
+      <td>2023.06</td>
+      <td>2</td>
+    </tr>
+<tr>
+      <td>12</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5287743/52877438111.20260125063541.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발목마사지 휴대용 안마기 손목 근육 발목마사지기 진동</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>37,820원</td>
+      <td>묶음</td>
+      <td>6</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2025.02</td>
+      <td>9</td>
+    </tr>
+<tr>
+      <td>13</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_8295596/82955968137.2.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/5411474375" target="_blank" class="product-link">홍진영의 브람스 EMS트레이닝 저주파 손목마사지기 발목 안마기 조인트가드 보호대 BM-1100</a></td>
+      <td>안마기</td>
+      <td>이로웰</td>
+      <td><span class="badge badge-gray">씨앗</span></td>
+      <td>39,800원</td>
+      <td>0원</td>
+      <td>47</td>
+      <td>492건</td>
+      <td>4.74점</td>
+      <td>2023.10</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>14</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5818925/58189252800.1.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://www.11st.co.kr/connect/Gateway.tmall?method=Xsite&prdNo=2992464510" target="_blank" class="product-link">타이거 온열 손목 발목 안마기 마사지기</a></td>
+      <td>안마기</td>
+      <td>11번가</td>
+      <td><span class="badge badge-blue">플래티넘</span></td>
+      <td>59,900원</td>
+      <td>0원</td>
+      <td>0</td>
+      <td>외부</td>
+      <td>외부</td>
+      <td>2025.12</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>15</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5848097/58480979752.20260122174210.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발목마사지기 안마기 찜질 온열 휴대용 겨울</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>41,160원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2026.01</td>
+      <td>21</td>
+    </tr>
+<tr>
+      <td>16</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5663131/56631310300.20250908005122.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">타임져니 허리 마사지기 손목 등 팔 발목 골반 마사지 안마기</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>69,500원</td>
+      <td>묶음</td>
+      <td>1</td>
+      <td>3건</td>
+      <td>5점</td>
+      <td>2025.09</td>
+      <td>6</td>
+    </tr>
+<tr>
+      <td>17</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_8250127/82501274966.7.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/4956754756" target="_blank" class="product-link">타이그레스 온열 공기압 발목 손목마사지기 MDM-302</a></td>
+      <td>안마기</td>
+      <td>메디니스</td>
+      <td><span class="badge badge-yellow">파워</span></td>
+      <td>59,900원</td>
+      <td>0원</td>
+      <td>4</td>
+      <td>238건</td>
+      <td>4.52점</td>
+      <td>2020.06</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>18</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5594864/55948641230.1.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://m.a-bly.com/goods/45684948" target="_blank" class="product-link">휴대용 손저림마사지 손가락 마디 관절 손등 무릎 손목 안마기 발목 맛사지기</a></td>
+      <td>안마기</td>
+      <td>ABLY</td>
+      <td><span class="badge badge-gray">씨앗</span></td>
+      <td>14,500원</td>
+      <td>0원</td>
+      <td>0</td>
+      <td>외부</td>
+      <td>외부</td>
+      <td>2025.07</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>19</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_3921020/39210209721.20230407055812.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">휴심 백호 온열 손목 발목 안마기 마사지기 HS-304W</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>179,000원</td>
+      <td>묶음</td>
+      <td>1</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2023.04</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td>20</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5447396/54473967457.20260314014309.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">무릎온열기 적외선 마사지기 발목 다리 순환 차가운 따뜻한 충전식 안마</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>26,320원</td>
+      <td>묶음</td>
+      <td>1</td>
+      <td>1건</td>
+      <td>5점</td>
+      <td>2025.04</td>
+      <td>24</td>
+    </tr>
+<tr>
+      <td>21</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_8686158/86861588832.2.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/9317088509" target="_blank" class="product-link">2025년형 닥터큐발목펌프 킹 3세대</a></td>
+      <td>안마기</td>
+      <td>닥터큐 발목펌프기</td>
+      <td><span class="badge badge-yellow">파워</span></td>
+      <td>420,000원</td>
+      <td>0원</td>
+      <td>41</td>
+      <td>31건</td>
+      <td>4.84점</td>
+      <td>2023.10</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>22</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5828496/58284968690.20251228220919.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발목마사지기 안마기 배터리 마사지 9단 찜질기 압축</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>48,440원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2025.12</td>
+      <td>6</td>
+    </tr>
+<tr>
+      <td>23</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_2685728/26857285584.20260225125621.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발목 안마기 마사지기 찜질기 무선 충전식 온열</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>90,800원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2021.04</td>
+      <td>12</td>
+    </tr>
+<tr>
+      <td>24</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5674525/56745259489.20251209214228.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발목마사지기 안마기 근육 모델 펌프 겨울 사이즈</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>47,460원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2025.09</td>
+      <td>7</td>
+    </tr>
+<tr>
+      <td>25</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5138729/51387299686.20241113223810.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">서락 목 마사지기 발목마사지기 목지압기</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>3,630원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>4건</td>
+      <td>4.5점</td>
+      <td>2024.11</td>
+      <td>3</td>
+    </tr>
+<tr>
+      <td>26</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5682918/56829181665.20250920194534.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발목마사지기 안마기 관절 통증 온열 찜질 겨울 휴대용</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>48,440원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>1건</td>
+      <td>4점</td>
+      <td>2025.09</td>
+      <td>5</td>
+    </tr>
+<tr>
+      <td>27</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5857453/58574539608.20260119203303.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">목 마사지기 발목마사지기 목안마기 거북목 일자목</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>3,360원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>2건</td>
+      <td>5점</td>
+      <td>2026.01</td>
+      <td>3</td>
+    </tr>
+<tr>
+      <td>28</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_3351764/33517643642.20240922044554.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발목 마사지기 온열 공기압 찜질기 다리 무선 진동</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>95,500원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2022.07</td>
+      <td>5</td>
+    </tr>
+<tr>
+      <td>29</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5861683/58616830855.20260122193117.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">휴대용발목 안마기3단계 진동 5단계 온열무선</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>28,430원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2026.01</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td>30</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5838265/58382658171.20260104194122.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">휴심 백호 무선 손목 발목 안마기 온찜질 지압관리기 HS-304W</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>65,290원</td>
+      <td>묶음</td>
+      <td>1</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2026.01</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td>31</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5714216/57142160005.20251011205909.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">무선 온열 마사지기 손목 발목 안마기 공기압 진동 안마</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>91,300원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2025.10</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td>32</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5090059/50900597732.20241017230202.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">메디니스 타이거 손목 발목 마사지기 MDM-1500</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>31,710원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2024.10</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td>33</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5345000/53450002749.20250309194437.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발락 발목 마사지기 세트 마사지기</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>79,700원</td>
+      <td>묶음</td>
+      <td>1</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2025.03</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td>34</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5868892/58688927630.20260128005421.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">적외선 온열 발 마사지기 지압 발목 안마기</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>53,600원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2026.01</td>
+      <td>3</td>
+    </tr>
+<tr>
+      <td>35</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5708990/57089904329.20251201022944.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">전기 발목 마사지기 열 진동 기능 무선 히팅 패드 스포츠 회복용 랩 워밍 벨트</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>46,710원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2025.10</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td>36</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5546986/55469868472.20250625143208.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">몬초 발목마사지기 발 진동 찜질 저주파 안마기</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>73,000원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2025.06</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td>37</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5861794/58617946157.20260124173039.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">무선 발열 발목 마사지기 3 5 진동 기어 발 회복 마사지기</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>38,840원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2026.01</td>
+      <td>3</td>
+    </tr>
+<tr>
+      <td>38</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5843330/58433302013.20260110023948.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">발목마사지기 안마기 휴대용 겨울 찜질 온열</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>48,400원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2026.01</td>
+      <td>3</td>
+    </tr>
+<tr>
+      <td>39</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_8427062/84270625257.1.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title"><a href="https://smartstore.naver.com/main/products/6726124935" target="_blank" class="product-link">블루 타이거 손목 발목 마사지기 MDM-1600</a></td>
+      <td>안마기</td>
+      <td>메디니스</td>
+      <td><span class="badge badge-yellow">파워</span></td>
+      <td>59,900원</td>
+      <td>0원</td>
+      <td>3</td>
+      <td>10건</td>
+      <td>4.6점</td>
+      <td>2022.05</td>
+      <td>1</td>
+    </tr>
+<tr>
+      <td>40</td>
+      <td><img src="https://shopping-phinf.pstatic.net/main_5857507/58575076969.20260220184932.jpg" width="72" style="object-fit:contain;height:72px;" /></td>
+      <td class="td-title">다리마사지기 발목펌프 안마기 발목 운동기 발바닥</td>
+      <td>안마기</td>
+      <td>묶음</td>
+      <td><span class="badge badge-gray">묶음</span></td>
+      <td>132,800원</td>
+      <td>묶음</td>
+      <td>0</td>
+      <td>-</td>
+      <td>-</td>
+      <td>2026.01</td>
+      <td>14</td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const trendLabels = ["23.03", "23.04", "23.05", "23.06", "23.07", "23.08", "23.09", "23.10", "23.11", "23.12", "24.01", "24.02", "24.03", "24.04", "24.05", "24.06", "24.07", "24.08", "24.09", "24.10", "24.11", "24.12", "25.01", "25.02", "25.03", "25.04", "25.05", "25.06", "25.07", "25.08", "25.09", "25.10", "25.11", "25.12", "26.01", "26.02"];
+const trendValues = [449, 1070, 1265, 948, 994, 1208, 1271, 1161, 870, 838, 976, 1122, 1164, 1225, 1320, 1524, 1336, 1353, 1609, 1292, 1154, 976, 1131, 1123, 1278, 1467, 1657, 1523, 1502, 1721, 1740, 1462, 1257, 1385, 1317, 1506];
+const seasonIndices = [91, 100, 77, 100, 113, 106, 102, 114, 123, 104, 87, 85];
+const seasonColors = ["#94a3b8", "#0284c7", "#94a3b8", "#0284c7", "#0284c7", "#0284c7", "#0284c7", "#0284c7", "#059669", "#0284c7", "#94a3b8", "#94a3b8"];
+
+// 수직선 플러그인
+const verticalLinePlugin = {
+  id: 'verticalLine',
+  afterDraw(chart) {
+    if (chart.tooltip._active && chart.tooltip._active.length) {
+      const ctx = chart.ctx;
+      const x = chart.tooltip._active[0].element.x;
+      const top = chart.chartArea.top;
+      const bottom = chart.chartArea.bottom;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x, top);
+      ctx.lineTo(x, bottom);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(2,132,199,0.3)';
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+};
+
+// 트렌드 차트
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: trendLabels,
+    datasets: [{
+      label: '검색수',
+      data: trendValues,
+      borderColor: '#0284c7',
+      backgroundColor: 'rgba(2,132,199,0.08)',
+      borderWidth: 2,
+      pointRadius: 2,
+      pointHoverRadius: 5,
+      fill: true,
+      tension: 0.3
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#ffffff', titleColor: '#0f172a', bodyColor: '#0f172a',
+        borderColor: '#e2e8f0', borderWidth: 1,
+        callbacks: { label: ctx => `검색수: ${ctx.raw.toLocaleString()}회` }
+      },
+      datalabels: { display: false }
+    },
+    scales: {
+      x: { grid: { color: '#f1f5f9' }, ticks: { maxTicksLimit: 12, font: { size: 11 } } },
+      y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 } } }
+    }
+  },
+  plugins: [verticalLinePlugin]
+});
+
+// 시즌성 차트
+new Chart(document.getElementById('seasonChart'), {
+  type: 'bar',
+  plugins: [ChartDataLabels],
+  data: {
+    labels: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    datasets: [{
+      label: '시즌 지수',
+      data: seasonIndices,
+      backgroundColor: seasonColors,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      datalabels: {
+        anchor: 'end', align: 'top', font: { size: 11, weight: '600' },
+        color: '#475569'
+      },
+      tooltip: { backgroundColor: '#ffffff', titleColor: '#0f172a', bodyColor: '#0f172a', borderColor: '#e2e8f0', borderWidth: 1 }
+    },
+    scales: {
+      x: { grid: { color: '#f1f5f9' } },
+      y: { grid: { color: '#f1f5f9' }, min: 0, max: 160,
+        ticks: { callback: v => v + '' } }
+    }
+  }
+});
+
+// 기기별 차트
+new Chart(document.getElementById('deviceChart'), {
+  type: 'bar',
+  plugins: [ChartDataLabels],
+  data: {
+    labels: ['모바일','PC'],
+    datasets: [{ data: [79,20], backgroundColor: ['#0284c7','#94a3b8'], borderRadius: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+    plugins: {
+      legend: { display: false },
+      datalabels: { anchor: 'end', align: 'right', formatter: v => v + '%', font: { size: 12, weight: '600' }, color: '#475569' },
+      tooltip: { backgroundColor: '#ffffff', titleColor: '#0f172a', bodyColor: '#0f172a', borderColor: '#e2e8f0', borderWidth: 1 }
+    },
+    scales: { x: { max: 100, grid: { color: '#f1f5f9' } }, y: { grid: { display: false } } }
+  }
+});
+
+// 성별 차트
+new Chart(document.getElementById('genderChart'), {
+  type: 'bar',
+  plugins: [ChartDataLabels],
+  data: {
+    labels: ['여성','남성'],
+    datasets: [{ data: [53,46], backgroundColor: ['#f472b6','#60a5fa'], borderRadius: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+    plugins: {
+      legend: { display: false },
+      datalabels: { anchor: 'end', align: 'right', formatter: v => v + '%', font: { size: 12, weight: '600' }, color: '#475569' },
+      tooltip: { backgroundColor: '#ffffff', titleColor: '#0f172a', bodyColor: '#0f172a', borderColor: '#e2e8f0', borderWidth: 1 }
+    },
+    scales: { x: { max: 100, grid: { color: '#f1f5f9' } }, y: { grid: { display: false } } }
+  }
+});
+
+// 연령별 차트
+const ageLabels = ["10\ub300", "20\ub300", "30\ub300", "40\ub300", "50\ub300", "60\ub300"];
+const ageValues = [0.43, 7.84, 25.74, 38.69, 20.49, 6.81];
+new Chart(document.getElementById('ageChart'), {
+  type: 'bar',
+  plugins: [ChartDataLabels],
+  data: {
+    labels: ageLabels,
+    datasets: [{ data: ageValues, backgroundColor: '#0284c7', borderRadius: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+    plugins: {
+      legend: { display: false },
+      datalabels: { anchor: 'end', align: 'right', formatter: v => v + '%', font: { size: 11, weight: '600' }, color: '#475569' },
+      tooltip: { backgroundColor: '#ffffff', titleColor: '#0f172a', bodyColor: '#0f172a', borderColor: '#e2e8f0', borderWidth: 1 }
+    },
+    scales: { x: { grid: { color: '#f1f5f9' } }, y: { grid: { display: false } } }
+  }
+});
+
+// 요일별 차트
+const dayLabels = ["\uc6d4", "\ud654", "\uc218", "\ubaa9", "\uae08", "\ud1a0", "\uc77c"];
+const dayValues = [15.06, 15.09, 14.12, 14.03, 13.25, 13.57, 14.87];
+new Chart(document.getElementById('dayChart'), {
+  type: 'bar',
+  plugins: [ChartDataLabels],
+  data: {
+    labels: dayLabels,
+    datasets: [{ data: dayValues, backgroundColor: '#0284c7', borderRadius: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      datalabels: { anchor: 'end', align: 'top', formatter: v => v + '%', font: { size: 11, weight: '600' }, color: '#475569' },
+      tooltip: { backgroundColor: '#ffffff', titleColor: '#0f172a', bodyColor: '#0f172a', borderColor: '#e2e8f0', borderWidth: 1 }
+    },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: '#f1f5f9' }, min: 10, max: 20 }
+    }
+  }
+});
+
+// 정렬 기능
+(function(){
+  const parseVal = (text, type) => {
+    const t = text.trim();
+    if(t==='-'||t==='외부'||t==='묶음') return -Infinity;
+    if(type==='num') return parseFloat(t.replace(/,/g,''))||0;
+    if(type==='price') return parseFloat(t.replace(/[,원]/g,''))||0;
+    if(type==='review') return parseFloat(t.replace(/[,건]/g,''))||0;
+    if(type==='score') return parseFloat(t.replace('점',''))||0;
+    if(type==='date') return t;
+    return t;
+  };
+  let sortCol=null, sortDir=1;
+  document.querySelectorAll('th.sortable').forEach(th=>{
+    th.addEventListener('click',()=>{
+      const col=parseInt(th.dataset.col), type=th.dataset.type;
+      if(sortCol===col){sortDir*=-1;}else{sortCol=col;sortDir=1;}
+      document.querySelectorAll('th.sortable').forEach(h=>h.classList.remove('asc','desc'));
+      th.classList.add(sortDir===1?'asc':'desc');
+      const tbody=th.closest('table').querySelector('tbody');
+      const rows=Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a,b)=>{
+        const av=parseVal(a.querySelectorAll('td')[col]?.innerText||'',type);
+        const bv=parseVal(b.querySelectorAll('td')[col]?.innerText||'',type);
+        if(av===-Infinity&&bv===-Infinity)return 0;
+        if(av===-Infinity)return 1;
+        if(bv===-Infinity)return -1;
+        return typeof av==='string'?av.localeCompare(bv)*sortDir:(av-bv)*sortDir;
+      });
+      rows.forEach(r=>tbody.appendChild(r));
+    });
+  });
+})();
+</script>
+</body>
+</html>
